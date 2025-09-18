@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingresos Semanales</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Ingresos Semanales</h1>
+
+  <div class="controls">
+    <label>Año: <input type="number" id="year" value="2025"></label>
+    <label>Mes: <input type="number" id="month" value="9" min="1" max="12"></label>
+    <button onclick="generarSemanas()">Generar Semanas</button>
+  </div>
+
+  <table id="tabla">
+    <thead>
+      <tr>
+        <th>Semana</th>
+        <th>Total IVA Inc</th>
+        <th>Base</th>
+        <th>IVA</th>
+        <th>PDF</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button id="exportAll">Descargar PDF del Mes</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
