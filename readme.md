@@ -1,55 +1,118 @@
-# Ingresos Semanales
+# Ingresos Semanales (sin login)
 
-Una aplicación web sencilla para registrar los ingresos semanales de un negocio y calcular automáticamente la Base imponible y el IVA (21%). La app permite generar PDFs por semana o por mes, y está optimizada para ser usada desde el celular.
+Aplicación web sencilla para registrar ingresos semanales de un negocio.  
+La aplicación calcula automáticamente la **base imponible** y el **IVA (21%)** a partir del total ingresado.  
+Los datos se almacenan en una base de datos (ej. Turso o SQLite) y se pueden exportar a PDF por semana o por mes completo.  
 
-## Características
+---
 
-- Selección de mes y año.
-- Cálculo automático de semanas del mes (lunes a domingo).
-- Formulario para ingresar el total con IVA por cada semana.
-- Cálculo automático de Base y IVA.
-- Descarga de PDF por semana o de todo el mes.
-- Implementación en Vanilla JS, HTML y CSS.
-- Totalmente responsive y mobile-friendly.
+## ✨ Funcionalidades
+- Generación automática de las semanas del mes actual.
+- Resaltado visual de la semana en curso.
+- Ingreso del **total con IVA incluido** → cálculo automático de Base e IVA.
+- Histórico de semanas anteriores, ordenado de más recientes a más antiguas.
+- Exportación de datos en **PDF**:
+  - Por semana.
+  - Por mes completo (incluye todas las semanas).
+- Interfaz **mobile-first**, simple e intuitiva.
 
-## Estructura del proyecto
+---
 
-```
-ingresos-semanales/
-│── index.html
-│── style.css
-│── script.js
-```
+## 📂 Estructura del proyecto
+ingresos-semanales-noauth/
+│
+├── public/ # Frontend (HTML, CSS, JS)
+│ ├── index.html
+│ ├── style.css
+│ └── app.js
+│
+├── src/ # Backend (Node.js + Express)
+│ ├── controllers/
+│ │ └── entriesController.js
+│ ├── repositories/
+│ │ └── entriesRepository.js
+│ ├── services/
+│ │ └── entriesService.js
+│ ├── routes/
+│ │ └── entries.js
+│ └── db.js
+│
+├── server.js # Punto de entrada del servidor
+├── package.json
+└── db_init.sql # Script para crear la base de datos
 
-## Instalación y uso
+yaml
+Copiar código
 
-1. Clonar el repositorio:
-```bash
-git clone https://github.com/tuusuario/ingresos-semanales.git
-```
+---
 
-2. Abrir `index.html` en cualquier navegador.
+## 🛠️ Instalación
 
-3. Ingresar año y mes, hacer clic en "Generar Semanas".
+1. Clonar el repositorio o descargar el ZIP:
+   ```bash
+   git clone https://github.com/tuusuario/ingresos-semanales-noauth.git
+   cd ingresos-semanales-noauth
+Instalar dependencias:
 
-4. Introducir el total con IVA por cada semana.
+bash
+Copiar código
+npm install
+Crear la base de datos usando el script db_init.sql.
+Ejemplo con SQLite local:
 
-5. Descargar PDFs por semana o del mes completo.
+bash
+Copiar código
+sqlite3 database.db < db_init.sql
+Si usás Turso, podés ejecutar el script en tu instancia remota.
 
-## Tecnologías
+Iniciar el servidor:
 
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- [jsPDF](https://github.com/parallax/jsPDF) + [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) para la generación de PDFs
+bash
+Copiar código
+npm run dev
+Abrir en el navegador:
 
-## Deploy
+arduino
+Copiar código
+http://localhost:4000
+🔌 Endpoints principales
+POST /api/entries → Guarda o actualiza una semana.
 
-Este proyecto se puede desplegar fácilmente en Vercel como sitio estático:
-1. Crear cuenta en [Vercel](https://vercel.com).
-2. Subir el repositorio.
-3. El deploy se realiza automáticamente y se obtiene un enlace accesible desde cualquier dispositivo.
+GET /api/entries/month?year=YYYY&month=MM → Devuelve todas las semanas de un mes.
 
-## Licencia
+GET /api/entries/history → Devuelve el histórico de semanas guardadas.
 
+🗄️ Script SQL
+sql
+Copiar código
+CREATE TABLE IF NOT EXISTS ingresos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fecha_inicio DATE NOT NULL,
+  fecha_fin DATE NOT NULL,
+  total NUMERIC(12,2) NOT NULL,
+  base NUMERIC(12,2) NOT NULL,
+  iva NUMERIC(12,2) NOT NULL,
+  notes TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME
+);
+
+CREATE INDEX IF NOT EXISTS idx_ingresos_fecha ON ingresos (fecha_inicio);
+🚀 Deploy en Vercel
+Subí el proyecto a GitHub.
+
+En Vercel, importá el repositorio.
+
+Configurá una base de datos Turso y conectala con las variables de entorno necesarias (DB_FILE o credenciales remotas).
+
+Deploy automático.
+
+📱 Usabilidad
+Interfaz adaptada a móviles.
+
+La semana actual siempre aparece destacada.
+
+Formularios estilo cuestionario para ingresar datos fácilmente.
+
+📜 Licencia
 MIT License

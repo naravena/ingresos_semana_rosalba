@@ -1,0 +1,41 @@
+body {
+  font-family: system-ui, Arial;
+  background: #f8fafc;
+  margin: 0;
+  padding: 12px;
+  color: #0f172a;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(2, 6, 23, 0.06);
+}
+
+.small {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
